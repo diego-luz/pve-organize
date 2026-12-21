@@ -322,7 +322,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <span class="pill"><span class="dot"></span><span data-i18n="hero.pill">v1.0.4 · MIT · Tested on Proxmox VE 8.4 and 9.2</span></span>
+      <span class="pill"><span class="dot"></span><span data-i18n="hero.pill">v1.0.4 · MIT · Works on Proxmox VE 8 and 9</span></span>
       <h1 data-i18n-html="hero.title">Groups and separators in the <span class="accent">Proxmox VE</span> tree.</h1>
       <p class="lead" data-i18n="hero.lead">Organize VMs and containers into colored sections — like Production › Network, Testing, Template — right in the Server View, with a screen to pick colors, order and style.</p>
       <div class="cta">
@@ -468,7 +468,7 @@
           </div></div>
         </article>
       </div>
-      <p class="foot-note" data-i18n="in.note">Tested on Proxmox VE 9.2 and 8.4. 8.0–8.3 are allowed with a warning; versions before 8 are refused. In a cluster, install on each node whose web UI you use.</p>
+      <p class="foot-note" data-i18n="in.note">Works on Proxmox VE 8.0 to 9.3. Since v1.0.4 this includes the older builds where it did not load (up to 8.4.14 and 9.0.0–9.0.11): if that was your case, run the install command again and press Ctrl+F5. Tested on real servers with 8.4 and 9.2, and on the web UI of 8.0 to 9.3 with a simulated API. Below 8.4 the installer shows a warning; versions before 8 are refused. In a cluster, install on each node whose web UI you use.</p>
 
       <div class="cmds-grid">
         <div>
@@ -562,7 +562,7 @@
     'skip': 'Pular para o conteúdo',
     'nav.features': 'Recursos', 'nav.screens': 'Telas', 'nav.compare': 'Comparação', 'nav.install': 'Instalar', 'nav.faq': 'FAQ',
     'cta.github': 'Ver no GitHub', 'cta.star': 'Star no GitHub', 'cta.install': 'Instalar em um comando', 'cta.release': 'Última versão',
-    'hero.pill': 'v1.0.4 · MIT · Testado no Proxmox VE 8.4 e 9.2',
+    'hero.pill': 'v1.0.4 · MIT · Funciona no Proxmox VE 8 e 9',
     'hero.title': 'Grupos e separadores na árvore do <span class="accent">Proxmox VE</span>.',
     'hero.lead': 'Organize VMs e containers em seções coloridas — como Produção › Rede, Teste, Modelo — direto na Server View, com uma tela para escolher cores, ordem e estilo.',
     'hero.hint': 'Rode no nó do Proxmox, como root. Depois recarregue a interface web (F5).',
@@ -596,7 +596,7 @@
     's1.t': 'Abra um terminal no nó', 's1.d': 'Na interface web: selecione o nó → >_ Shell. Ou por SSH, como root. Não no seu computador.',
     's2.t': 'Rode o instalador', 's2.d': 'Ele instala a última versão publicada e para se algum checksum não bater.',
     's3.t': 'Recarregue a interface', 's3.d': 'No navegador, aperte F5. Botão direito num guest → Mover para grupo, ou abra Grupos da árvore… para configurar.',
-    'in.note': 'Testado no Proxmox VE 9.2 e 8.4. As versões 8.0–8.3 são permitidas com um aviso; anteriores à 8 são recusadas. Em cluster, instale em cada nó cuja interface web você usa.',
+    'in.note': 'Funciona no Proxmox VE 8.0 ao 9.3. Desde a v1.0.4, isso inclui as versões mais antigas em que ele não carregava (até a 8.4.14 e da 9.0.0 à 9.0.11): se era o seu caso, rode o comando de instalação de novo e aperte Ctrl+F5. Testado em servidores reais com 8.4 e 9.2, e na interface web da 8.0 à 9.3 com API simulada. Abaixo da 8.4 o instalador mostra um aviso; versões anteriores à 8 são recusadas. Em cluster, instale em cada nó cuja interface web você usa.',
     'cm.title': 'Simples de controlar', 'cm.text': 'Desligue e a árvore original do Proxmox volta; seus grupos continuam salvos. Desinstalar remove tudo o que foi instalado.',
     'hw.eyebrow': 'Como funciona', 'hw.title': 'Transparente de propósito', 'hw.lead': 'Um único script adicionado à interface web. Leia cada linha no GitHub.',
     'c1.t': 'Só a interface web muda', 'c1.d': 'Mover um guest só altera as tags dele.',
@@ -620,7 +620,7 @@
     'skip': 'Saltar al contenido',
     'nav.features': 'Funciones', 'nav.screens': 'Pantallas', 'nav.compare': 'Comparación', 'nav.install': 'Instalar', 'nav.faq': 'FAQ',
     'cta.github': 'Ver en GitHub', 'cta.star': 'Star en GitHub', 'cta.install': 'Instalar con un comando', 'cta.release': 'Última versión',
-    'hero.pill': 'v1.0.4 · MIT · Probado en Proxmox VE 8.4 y 9.2',
+    'hero.pill': 'v1.0.4 · MIT · Funciona en Proxmox VE 8 y 9',
     'hero.title': 'Grupos y separadores en el árbol de <span class="accent">Proxmox VE</span>.',
     'hero.lead': 'Organiza VMs y contenedores en secciones de colores — como Producción › Red, Pruebas, Plantilla — directamente en la Server View, con una pantalla para elegir colores, orden y estilo.',
     'hero.hint': 'Ejecútalo en el nodo de Proxmox, como root. Luego recarga la interfaz web (F5).',
@@ -654,7 +654,7 @@
     's1.t': 'Abre una terminal en el nodo', 's1.d': 'En la interfaz web: selecciona el nodo → >_ Shell. O por SSH, como root. No en tu computadora.',
     's2.t': 'Ejecuta el instalador', 's2.d': 'Instala la última versión publicada y se detiene si algún checksum no coincide.',
     's3.t': 'Recarga la interfaz', 's3.d': 'En el navegador, pulsa F5. Clic derecho en un guest → Mover a grupo, o abre Grupos del árbol… para configurarlo.',
-    'in.note': 'Probado en Proxmox VE 9.2 y 8.4. Las versiones 8.0–8.3 se permiten con un aviso; las anteriores a 8 se rechazan. En un clúster, instálalo en cada nodo cuya interfaz web uses.',
+    'in.note': 'Funciona en Proxmox VE 8.0 a 9.3. Desde la v1.0.4, esto incluye las versiones más antiguas en las que no cargaba (hasta la 8.4.14 y de la 9.0.0 a la 9.0.11): si era tu caso, ejecuta de nuevo el comando de instalación y pulsa Ctrl+F5. Probado en servidores reales con 8.4 y 9.2, y en la interfaz web de 8.0 a 9.3 con API simulada. Por debajo de 8.4 el instalador muestra un aviso; las versiones anteriores a 8 se rechazan. En un clúster, instálalo en cada nodo cuya interfaz web uses.',
     'cm.title': 'Fácil de controlar', 'cm.text': 'Desactívalo y vuelve el árbol original de Proxmox; tus grupos quedan guardados. Desinstalar elimina todo lo que se instaló.',
     'hw.eyebrow': 'Cómo funciona', 'hw.title': 'Transparente a propósito', 'hw.lead': 'Un único script añadido a la interfaz web. Lee cada línea en GitHub.',
     'c1.t': 'Solo cambia la interfaz web', 'c1.d': 'Mover un guest solo edita sus etiquetas.',
