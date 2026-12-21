@@ -103,7 +103,7 @@ se algo não bater.
 
 ```bash
 # uma versão específica (ex.: para voltar a uma anterior)
-bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.3/install.sh)"
+bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.4/install.sh)"
 # versão em desenvolvimento, da branch main (sem conferência de checksum)
 REF=main bash -c "$(curl -fsSL https://raw.githubusercontent.com/diego-luz/pve-organize/main/install.sh)"
 ```
@@ -145,7 +145,8 @@ git checkout "$(git describe --tags --abbrev=0)"   # última versão (pule para 
 |---|---|---|---|---|
 | **9.2** | 9.2.25 | 5.2.10 | 7.0.14-26-pve | ✅ funciona (tema escuro e claro; interface em inglês, português e espanhol) |
 | **8.4** | 8.4.21 | — | 6.8.12-43-pve | ✅ funciona (cluster de 3 nós: grupos, Mover para grupo, renomear grupos, servidor travado) |
-| 8.0–8.3 | — | — | — | ⚠️ não testado; o instalador permite e avisa |
+| 9.0–9.3 | 9.0.3, 9.0.11, 9.0.12, 9.3.1 | — | — | ✅ interface testada com API simulada, não em servidor real (1.0.4 ou mais nova) |
+| 8.0–8.4 | 8.0.4, 8.2.2, 8.3.7, 8.4.14 | — | — | ✅ interface testada com API simulada, não em servidor real (1.0.4 ou mais nova; abaixo da 8.4 o instalador avisa) |
 
 Versões anteriores à 8 são recusadas pelo instalador. Se testar em outra versão, abra uma
 issue contando se funcionou. Em cluster, instale em cada nó cuja interface web você usa.

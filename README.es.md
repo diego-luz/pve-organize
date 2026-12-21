@@ -105,7 +105,7 @@ y se detiene si algo no coincide.
 
 ```bash
 # una versión específica (p. ej. para volver a una anterior)
-bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.3/install.sh)"
+bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.4/install.sh)"
 # versión en desarrollo, de la rama main (sin verificación de checksum)
 REF=main bash -c "$(curl -fsSL https://raw.githubusercontent.com/diego-luz/pve-organize/main/install.sh)"
 ```
@@ -147,7 +147,8 @@ git checkout "$(git describe --tags --abbrev=0)"   # última versión (omítelo 
 |---|---|---|---|---|
 | **9.2** | 9.2.25 | 5.2.10 | 7.0.14-26-pve | ✅ funciona (tema oscuro y claro; interfaz en inglés, portugués y español) |
 | **8.4** | 8.4.21 | — | 6.8.12-43-pve | ✅ funciona (clúster de 3 nodos: grupos, Mover a grupo, renombrar grupos, servidor bloqueado) |
-| 8.0–8.3 | — | — | — | ⚠️ no probado; el instalador lo permite y avisa |
+| 9.0–9.3 | 9.0.3, 9.0.11, 9.0.12, 9.3.1 | — | — | ✅ interfaz probada con API simulada, no en un servidor real (1.0.4 o más nueva) |
+| 8.0–8.4 | 8.0.4, 8.2.2, 8.3.7, 8.4.14 | — | — | ✅ interfaz probada con API simulada, no en un servidor real (1.0.4 o más nueva; por debajo de 8.4 el instalador avisa) |
 
 Las versiones anteriores a la 8 son rechazadas por el instalador. Si lo pruebas en otra versión,
 abre un issue contando si funcionó. En un clúster, instálalo en cada nodo cuya interfaz web uses.

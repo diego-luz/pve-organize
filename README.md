@@ -104,7 +104,7 @@ stops if anything doesn't match.
 
 ```bash
 # a specific version (e.g. to go back to an older one)
-bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.3/install.sh)"
+bash -c "$(curl -fsSL https://github.com/diego-luz/pve-organize/releases/download/v1.0.4/install.sh)"
 # development version from the main branch (no checksum verification)
 REF=main bash -c "$(curl -fsSL https://raw.githubusercontent.com/diego-luz/pve-organize/main/install.sh)"
 ```
@@ -146,7 +146,8 @@ git checkout "$(git describe --tags --abbrev=0)"   # latest release (skip it for
 |---|---|---|---|---|
 | **9.2** | 9.2.25 | 5.2.10 | 7.0.14-26-pve | ✅ works (dark and light themes; English, Portuguese and Spanish UI) |
 | **8.4** | 8.4.21 | — | 6.8.12-43-pve | ✅ works (3-node cluster: groups, Move to group, renaming groups, a locked guest) |
-| 8.0–8.3 | — | — | — | ⚠️ not tested; the installer allows it and warns |
+| 9.0–9.3 | 9.0.3, 9.0.11, 9.0.12, 9.3.1 | — | — | ✅ web UI tested with a simulated API, not on a real server (1.0.4 or newer) |
+| 8.0–8.4 | 8.0.4, 8.2.2, 8.3.7, 8.4.14 | — | — | ✅ web UI tested with a simulated API, not on a real server (1.0.4 or newer; the installer warns below 8.4) |
 
 Older than 8 is refused by the installer. If you try it on another version, please open an
 issue saying whether it worked. In a cluster, install it on every node whose web UI you use.

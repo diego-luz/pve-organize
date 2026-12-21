@@ -2,6 +2,22 @@
 
 All notable changes to pve-organize. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] — 2026-12-21
+
+### Fixed
+- **Older Proxmox builds (pve-manager up to 9.0.11, and up to 8.4.14):** the add-on crashed on load
+  (`Cannot read properties of undefined (reading '0')`), so there were no groups, no **Move to group**
+  and no **Tree groups…**. These builds draw the tree differently; both ways are now supported
+  ([#3](https://github.com/diego-luz/pve-organize/issues/3)).
+
+### Changed
+- If a Proxmox version has a tree the add-on does not know, only the separators are turned off, with a
+  warning in the browser console. The menu and the **Tree groups…** window keep working.
+
+### Tested
+- Proxmox web UI 8.0.4, 8.2.2, 8.3.7, 8.4.14, 8.4.21, 9.0.3, 9.0.11, 9.0.12 and 9.3.1 with a simulated
+  API (not on real servers): headers, order, hidden tags, Move to group, opening Tree groups.
+
 ## [1.0.3] — 2026-11-09
 
 ### Added

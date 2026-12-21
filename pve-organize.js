@@ -5,7 +5,7 @@
 // Grupos, ordem, cores e estilo: botão direito → "Grupos da árvore…" (fica salvo nas Notas do Datacenter).
 // Dois níveis: TOPO (título grande) e SUB (subtítulo). Cada guest leva uma tag de cada, ex.: "Producao;Rede".
 (function () {
-    const VERSAO = '1.0.3'; // trocado pelo scripts/release.sh a cada versão
+    const VERSAO = '1.0.4'; // trocado pelo scripts/release.sh a cada versão
     window.PVE_ORGANIZE_VERSION = VERSAO;
     // ---------- idiomas: segue o idioma escolhido no login do Proxmox (pt, es; o resto em inglês) ----------
     const IDIOMA = (() => {
@@ -202,9 +202,34 @@
         return sortOriginal.apply(this, arguments);
     };
 
-    const col = P.columns[0];
-    const renderOriginal = col.renderer;
-    col.renderer = function (val, meta, rec) {
+    // Proxmox antigo (pve-manager até 9.0.11 e até 8.4.14): a árvore não tem "columns"; o texto do nó já vem
+    // pronto do setText, com as tags dentro. Criamos a coluna equivalente e, nos servidores, refazemos o texto
+    // com o próprio setText na hora de desenhar (assim dá para esconder as tags repetidas).
+    if (!P.columns && typeof P.setText === 'function') {
+        const setTextOriginal = P.setText;
+        P.setText = function (info) {
+            info.sepTexto = info.text; // texto puro, antes de o Proxmox juntar as tags
+            return setTextOriginal.apply(this, arguments);
+        };
+        P.hideHeaders = true;
+        P.columns = [{
+            xtype: 'treecolumn',
+            flex: 1,
+            dataIndex: 'text',
+            renderer: (val, meta, rec) => {
+                if (!isGuest(rec.data) || rec.data.sepTexto === undefined) {
+                    return val;
+                }
+                let info = Object.assign({}, rec.data, { text: rec.data.sepTexto });
+                setTextOriginal.call(P, info);
+                return info.text;
+            },
+        }];
+    }
+
+    const col = Array.isArray(P.columns) ? P.columns[0] : null;
+    const renderOriginal = col && col.renderer;
+    const renderComTitulos = function (val, meta, rec) {
         let d = rec.data;
         let naServerView = CFG_ATUAL.ativo !== false && isGuest(d) && rec.parentNode && rec.parentNode.data.type === 'node';
         if (!naServerView) {
@@ -262,6 +287,13 @@
         meta.tdCls = (meta.tdCls || '') + cls;
         return titulos + html;
     };
+    if (typeof renderOriginal === 'function') {
+        col.renderer = renderComTitulos;
+    } else {
+        // árvore desconhecida: sem separadores, mas o menu e a tela de grupos continuam funcionando
+        console.warn(`pve-organize ${VERSAO}: unsupported Proxmox VE tree, separators disabled. `
+            + 'Please report it: https://github.com/diego-luz/pve-organize/issues');
+    }
 
     // a árvore só redesenha a linha que mudou: redesenhar tudo para os títulos ficarem certos
     Ext.define(null, {
